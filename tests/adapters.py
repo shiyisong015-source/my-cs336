@@ -10,6 +10,7 @@ from jaxtyping import Bool, Float, Int
 from torch import Tensor
 from cs336_basics.bpe_traing import BPE_trainer
 from cs336_basics.tokenizer import tokenizer
+from cs336_basics.model.linear_module import Linear
 
 def run_linear(
     d_in: int,
@@ -30,8 +31,9 @@ def run_linear(
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
 
-    raise NotImplementedError
-
+    linear=Linear(d_in,d_out)
+    linear.load_state_dict({'weight':weights})
+    return linear(in_features)
 
 def run_embedding(
     vocab_size: int,
