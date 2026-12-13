@@ -40,20 +40,18 @@ class tokenizer():
         for key,value in self.vocab.items():
             self.index_dict[value]=key
     @classmethod
-    def from_files(cls,vocab_filepath,merge_filepath,special_tokens=None):
-        '''
-        Construct a tokenizer from a given  vocabulary, list of merges, 
-        and (optionally) a list of special tokens. 
-        This function should accept  3See en.wikipedia.org/wiki/Specials_(Unicode_block)#Replacement_character for more information about the Unicode replacement character. 
-        the following parameters:  
-        vocab: dict[int, bytes] 
-        merges: list[tuple[bytes, bytes]] 
-        special_tokens: list[str] | None = None
-        '''
-        with open(vocab_filepath,'rb') as f:
-            vocab=pickle.load()
-        with open(merge_filepath,'rb') as f:
-            merges=pickle.load()
+    def from_files(cls, vocab_filepath, merge_filepath=None, special_tokens=None):
+        """Load trusted pickle data from one (vocab, merges) file or two files."""
+        with open(vocab_filepath, "rb") as file:
+            saved = pickle.load(file)
+        if merge_filepath is None:
+            if not isinstance(saved, tuple) or len(saved) != 2:
+                raise ValueError("A separate vocabulary file also needs a merge filepath")
+            vocab, merges = saved
+        else:
+            vocab = saved
+            with open(merge_filepath, "rb") as file:
+                merges = pickle.load(file)
         return cls(vocab, merges, special_tokens)
     def _encode_pretoken(self, text):
         data = text.encode("utf-8")
