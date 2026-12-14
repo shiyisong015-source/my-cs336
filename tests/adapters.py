@@ -11,7 +11,7 @@ from torch import Tensor
 from cs336_basics.bpe_traing import BPE_trainer
 from cs336_basics.tokenizer import tokenizer
 from cs336_basics.model.linear_module import Linear
-
+from cs336_basics.model.Embedding import Embedding
 def run_linear(
     d_in: int,
     d_out: int,
@@ -53,8 +53,10 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-
-    raise NotImplementedError
+    embedding=Embedding(vocab_size,d_model)
+    embedding.load_state_dict({'vocab':weights})
+    return embedding(token_ids)
+    # raise NotImplementedError
 
 
 def run_swiglu(
